@@ -2,6 +2,12 @@
 
 DPIA is a multilingual, geographically contextual platform for professional discovery, digital business management and AI-assisted commercial workflows. [Platform website](https://dpia.site).
 
+## Microservices, infrastructure and security
+
+The DPIA ecosystem uses a microservices architecture with Dockerized services on AWS, Nginx reverse proxy and HTTPS/TLS at the public edge. Security includes authenticated user workflows, service authorization, signed internal requests, transactional database access and controlled provider credentials.
+
+This describes the platform architecture; live infrastructure and security effectiveness have not been independently audited for this README. Internal addresses, credentials and deployment secrets are intentionally omitted.
+
 ## Platform architecture
 
 The private BOT421 application is the core web application of the DPIA ecosystem. It manages user accounts, geographic and professional context, publications, microsites, catalogs and commercial interactions. Separate services provide agent orchestration and business research.
@@ -30,7 +36,8 @@ Python, Flask, SQLAlchemy, MySQL, Redis, Jinja2, JavaScript, Docker, AWS and ext
 
 ```mermaid
 flowchart TD
-    U[Web and mobile users] --> C[DPIA core application]
+    U[Web and mobile users] --> N[Nginx / HTTPS]
+    N --> C[DPIA core application]
     C --> D[(MySQL)]
     C --> A[DPIA Agents]
     C --> B[DPIA B2B]
